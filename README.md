@@ -42,12 +42,13 @@ The journey will progress from foundational concepts to architectures such as **
 - [x] Loading datasets from Hugging Face
 - [x] Inspecting datasets, columns and missing values
 - [x] Selecting rows and columns using `iloc`
-- [x] Understanding why we need a train-test split
-- [ ] Implementing and exploring `train_test_split()`
-- [ ] Understanding features (`X`) and targets (`y`)
-- [ ] Feature scaling and normalization
-- [ ] Label encoding and handling categorical data
-- [ ] Converting datasets into PyTorch tensors
+- [x] Separating independent features (`X`) and target labels (`y`)
+- [x] Splitting data into training and testing sets using `train_test_split()`
+- [x] Feature standardization using `StandardScaler`
+- [x] Encoding categorical target labels using `LabelEncoder`
+- [x] Understanding data leakage and fitting preprocessing objects only on training data
+- [ ] Converting the processed features and labels into PyTorch tensors
+- [ ] Understanding tensor data types and shapes for classification
 - [ ] Creating PyTorch `Dataset` and `DataLoader` objects
 - [ ] Understanding batches, shuffling and data loading
 
@@ -58,7 +59,7 @@ The journey will progress from foundational concepts to architectures such as **
 - [ ] Layers, weights, biases and parameters
 - [ ] Activation functions
 - [ ] Forward propagation
-- [ ] Loss functions
+- [ ] Loss functions for classification
 - [ ] Backpropagation in neural networks
 - [ ] Optimizers and parameter updates
 - [ ] Building a complete training loop
@@ -110,7 +111,7 @@ The journey will progress from foundational concepts to architectures such as **
 | Python | Programming language |
 | PyTorch | Deep Learning framework |
 | Pandas | Data loading and manipulation |
-| Scikit-learn | Data preprocessing and evaluation utilities |
+| Scikit-learn | Data splitting, preprocessing and evaluation utilities |
 | Hugging Face | Dataset access and, later, pretrained models |
 | Google Colab | Notebook execution and experimentation |
 | Git & GitHub | Version control and documentation |
@@ -127,11 +128,15 @@ pytorch-learning-journey/
 ├── 02_autograd_fundamentals/
 │
 ├── 03_pytorch_training_pipeline/
+│   ├── 01_pandas_intro.ipynb
+│   ├── 02_loading_file_from_hugging_face_as_dictionary_object.ipynb
+│   ├── 03_loading_data_directly_into_pandas_from_HuggingFace.ipynb
+│   ├── 04_splitting_of_data_frame.ipynb
+│   ├── 05_StandardScaler.ipynb
+│   └── 06_LabelEncoder.ipynb
 │
 └── README.md
 ```
-
-New folders and notebooks will be added as the learning journey progresses.
 
 Each notebook focuses on a particular concept, with explanations, code experiments and implementations.
 
@@ -139,7 +144,8 @@ Each notebook focuses on a particular concept, with explanations, code experimen
 
 - [x] PyTorch tensor fundamentals
 - [x] Automatic differentiation and Autograd
-- [ ] Data preparation and preprocessing
+- [ ] Data preparation and conversion to PyTorch tensors
+- [ ] Dataset and DataLoader
 - [ ] Neural network fundamentals
 - [ ] MLPs and model training
 - [ ] Convolutional Neural Networks (CNNs)
@@ -149,11 +155,11 @@ Each notebook focuses on a particular concept, with explanations, code experimen
 
 ## 🌱 What's Next?
 
-Continuing with the data preparation pipeline: exploring train-test splitting in practice, feature scaling, label encoding and converting the prepared dataset into PyTorch tensors.
+The data preparation stage is nearly complete. The next step is to convert the preprocessed training and testing data into PyTorch tensors, making sure that feature tensors use an appropriate floating-point data type and target tensors have the shape and data type required by the selected classification loss function.
 
-Once the data pipeline is ready, the next milestone is to build and train a neural network from the ground up using PyTorch.
+After tensor conversion, the pipeline will move to PyTorch `Dataset` and `DataLoader` objects to understand batching, shuffling and efficient data loading.
 
-This is a long-term learning journey, and there's a lot more to explore — from MLPs to CNNs, RNNs and beyond.
+Once the data pipeline is ready, the next milestone is to build and train a binary-classification neural network using `torch.nn`, implement the training loop, and evaluate its performance on unseen test data.
 
 ---
 
