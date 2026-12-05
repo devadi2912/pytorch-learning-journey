@@ -1,40 +1,107 @@
 # PyTorch Learning Journey 🚀
 
-A hands-on journey into Deep Learning with PyTorch, documenting my progress from understanding tensors to building and training neural networks.
+A hands-on journey into Deep Learning with PyTorch — from tensor fundamentals and automatic differentiation to building, training and exploring different neural network architectures.
 
-This repository serves as my practical learning journal, where I maintain notebooks, experiments, implementations and notes as I explore Deep Learning.
+This repository is my practical learning journal. It contains topic-wise Jupyter notebooks, code experiments, implementations and notes as I work towards developing a strong foundation in Deep Learning.
 
 ## 🎯 Objective
 
-My goal is to develop a strong understanding of Deep Learning fundamentals and gain practical experience with PyTorch, eventually progressing towards building real-world AI/ML applications.
+To understand the fundamentals of Deep Learning, learn how neural networks work under the hood, and gain practical experience implementing and training models with PyTorch.
+
+The journey will progress from foundational concepts to architectures such as **Multilayer Perceptrons (MLPs), Convolutional Neural Networks (CNNs), and Recurrent Neural Networks (RNNs)**, before exploring more advanced topics and real-world applications.
 
 ## 📚 Learning Progress
 
 ### 01. PyTorch Fundamentals
 
-- Introduction to PyTorch
-- Understanding Tensors
-- Creating tensors using different methods
-- Tensor attributes and properties
-- Tensor data types and shapes
-- Mathematical operations on tensors
+- [x] Introduction to PyTorch
+- [x] Tensor creation and initialization
+- [x] Tensor attributes, dimensions, shapes and data types
+- [x] Mathematical and arithmetic operations
+- [x] Reduction and matrix operations
+- [x] Comparison operators and special functions
+- [x] In-place operations and tensor copying
+- [x] Reshaping and manipulating tensors
+- [x] NumPy and PyTorch interoperability
+- [x] Utilizing GPU devices (fundamentals)
 
-### 02. Automatic Differentiation
+### 02. Automatic Differentiation — Autograd
 
-- Autograd
-- Computational graphs
-- Gradient calculation
-- Backpropagation
+- [x] Introduction to automatic differentiation
+- [x] Computational graphs
+- [x] Manual perceptron prediction
+- [x] Perceptron prediction using Autograd
+- [x] Gradient calculation with `backward()`
+- [x] Understanding gradients for scalar and non-scalar outputs
+- [x] Clearing accumulated gradients
+- [x] Disabling gradient tracking
 
-### 03. Neural Networks
+### 03. Data Preparation and the PyTorch Training Pipeline
 
-- Building neural networks using PyTorch
-- Understanding layers and activation functions
-- Loss functions
-- Optimizers
-- Model training and evaluation
+- [x] Introduction to Pandas and DataFrames
+- [x] Loading datasets from Hugging Face
+- [x] Inspecting datasets, columns and missing values
+- [x] Selecting rows and columns using `iloc`
+- [x] Understanding why we need a train-test split
+- [ ] Implementing and exploring `train_test_split()`
+- [ ] Understanding features (`X`) and targets (`y`)
+- [ ] Feature scaling and normalization
+- [ ] Label encoding and handling categorical data
+- [ ] Converting datasets into PyTorch tensors
+- [ ] Creating PyTorch `Dataset` and `DataLoader` objects
+- [ ] Understanding batches, shuffling and data loading
 
-*Topics will be marked complete as I progress through the learning journey.*
+### 04. Neural Network Fundamentals
+
+- [ ] Understanding the architecture of a neural network
+- [ ] Building a neural network using `torch.nn`
+- [ ] Layers, weights, biases and parameters
+- [ ] Activation functions
+- [ ] Forward propagation
+- [ ] Loss functions
+- [ ] Backpropagation in neural networks
+- [ ] Optimizers and parameter updates
+- [ ] Building a complete training loop
+- [ ] Model evaluation and inference
+- [ ] Saving and loading trained models
+
+### 05. Deep Learning Architectures
+
+**Multilayer Perceptrons (MLPs)**
+- [ ] Building and training MLPs
+- [ ] Understanding model capacity and overfitting
+- [ ] Regularization, dropout and other generalization techniques
+
+**Convolutional Neural Networks (CNNs)**
+- [ ] Understanding convolution and filters
+- [ ] Feature maps, strides and padding
+- [ ] Pooling layers
+- [ ] Building and training CNNs
+- [ ] Image classification projects
+- [ ] Exploring established CNN architectures
+
+**Recurrent Neural Networks (RNNs)**
+- [ ] Understanding sequential data and recurrent connections
+- [ ] Vanilla RNN architecture
+- [ ] Vanishing and exploding gradients
+- [ ] Long Short-Term Memory (LSTM)
+- [ ] Gated Recurrent Units (GRU)
+- [ ] Sequence modelling and practical applications
+
+### 06. Advanced Deep Learning
+
+- [ ] Attention mechanisms
+- [ ] Transformer architecture
+- [ ] Working with pretrained models
+- [ ] Transfer learning and fine-tuning
+- [ ] Experiment tracking and model optimization
+
+### 07. Practical Projects
+
+- [ ] End-to-end neural network project
+- [ ] Image classification using CNNs
+- [ ] Sequence modelling using RNNs / LSTMs
+- [ ] Additional practical Deep Learning experiments
 
 ## 🛠️ Tech Stack
 
@@ -42,6 +109,9 @@ My goal is to develop a strong understanding of Deep Learning fundamentals and g
 |---|---|
 | Python | Programming language |
 | PyTorch | Deep Learning framework |
+| Pandas | Data loading and manipulation |
+| Scikit-learn | Data preprocessing and evaluation utilities |
+| Hugging Face | Dataset access and, later, pretrained models |
 | Google Colab | Notebook execution and experimentation |
 | Git & GitHub | Version control and documentation |
 
@@ -49,23 +119,41 @@ My goal is to develop a strong understanding of Deep Learning fundamentals and g
 
 The repository is organised into topic-wise folders containing Jupyter notebooks and practical implementations.
 
+```text
+pytorch-learning-journey/
+│
+├── 01_tensor_fundamentals/
+│
+├── 02_autograd_fundamentals/
+│
+├── 03_pytorch_training_pipeline/
+│
+└── README.md
+```
+
+New folders and notebooks will be added as the learning journey progresses.
+
 Each notebook focuses on a particular concept, with explanations, code experiments and implementations.
 
-## 📈 Learning Roadmap
+## 📈 Overall Roadmap
 
-- [x] PyTorch fundamentals
-- [x] Tensor creation and manipulation
-- [x] Tensor mathematical operations
-- [ ] Automatic differentiation (Autograd)
-- [ ] Neural networks
-- [ ] Model training and evaluation
+- [x] PyTorch tensor fundamentals
+- [x] Automatic differentiation and Autograd
+- [ ] Data preparation and preprocessing
+- [ ] Neural network fundamentals
+- [ ] MLPs and model training
+- [ ] Convolutional Neural Networks (CNNs)
+- [ ] Recurrent Neural Networks (RNNs, LSTMs and GRUs)
+- [ ] Attention and Transformers
 - [ ] Practical Deep Learning projects
 
 ## 🌱 What's Next?
 
-Moving beyond tensor operations into automatic differentiation and understanding how PyTorch computes gradients.
+Continuing with the data preparation pipeline: exploring train-test splitting in practice, feature scaling, label encoding and converting the prepared dataset into PyTorch tensors.
 
-The ultimate goal is to implement neural networks from scratch and develop practical Deep Learning projects.
+Once the data pipeline is ready, the next milestone is to build and train a neural network from the ground up using PyTorch.
+
+This is a long-term learning journey, and there's a lot more to explore — from MLPs to CNNs, RNNs and beyond.
 
 ---
 
