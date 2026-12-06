@@ -127,7 +127,18 @@ Implemented a single-neuron binary classifier using raw PyTorch tensor operation
 pytorch-learning-journey/
 │
 ├── 01_tensor_fundamentals/
-│   └── Topic-wise tensor creation, operations, manipulation and device notebooks
+│   ├── 01_tensors.ipynb
+│   ├── 02_data_types.ipynb
+│   ├── 03_mathematical_operations.ipynb
+│   ├── 04_reduction_operations.ipynb
+│   ├── 05_matrix_operations.ipynb
+│   ├── 06_comparison_operators.ipynb
+│   ├── 07_special_functions.ipynb
+│   ├── 08_inplace_operations.ipynb
+│   ├── 09_copying_tensor.ipynb
+│   ├── 10_utilizing_gpu.ipynb
+│   ├── 11_reshaping_tensors.ipynb
+│   └── 12_numpy_and_pytorch.ipynb
 │
 ├── 02_autograd_fundamentals/
 │   ├── 01_introduction_to_autograd.ipynb
