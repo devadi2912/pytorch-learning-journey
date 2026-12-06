@@ -127,10 +127,16 @@ Implemented a single-neuron binary classifier using raw PyTorch tensor operation
 pytorch-learning-journey/
 │
 ├── 01_tensor_fundamentals/
-│   └── Topic-wise tensor notebooks
+│   └── Topic-wise tensor creation, operations, manipulation and device notebooks
 │
 ├── 02_autograd_fundamentals/
-│   └── Autograd and gradient experiments
+│   ├── 01_introduction_to_autograd.ipynb
+│   ├── 02_introduction_to_autograd.ipynb
+│   ├── 03_manual_perceptron_prediction.ipynb
+│   ├── 04_autograd_perceptron_prediction.ipynb
+│   ├── 05_backward_function.ipynb
+│   ├── 06_clearing_gradients.ipynb
+│   └── 07_disable_gradient_descent.ipynb
 │
 ├── 03_pytorch_training_pipeline/
 │   ├── 01_pandas_intro.ipynb
