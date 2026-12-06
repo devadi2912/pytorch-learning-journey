@@ -2,7 +2,7 @@
 
 A hands-on journey into Deep Learning with PyTorch — learning the concepts, implementing them from scratch, and documenting each experiment along the way.
 
-This repository is my practical learning journal. It contains topic-wise Jupyter notebooks covering tensor operations, automatic differentiation, data preparation, and my first end-to-end neural network training experiment.
+This repository is my practical learning journal. It contains topic-wise Jupyter notebooks covering tensor operations, automatic differentiation, data preparation, and neural network implementation — progressing from low-level tensor operations to PyTorch's higher-level APIs.
 
 ## 🎯 Objective
 
@@ -67,13 +67,33 @@ Implemented a single-neuron binary classifier using raw PyTorch tensor operation
 
 **First training experiment:** Wisconsin Diagnostic Breast Cancer dataset — predicting whether a tumour is malignant or benign using numerical diagnostic features.
 
-### 05. Neural Networks with PyTorch
+### 05. Neural Networks with PyTorch's `torch.nn` Module
 
-- [ ] Rebuilding the classifier using `torch.nn`
-- [ ] Understanding `nn.Module`, layers and learnable parameters
-- [ ] Using built-in loss functions and optimizers
+Moving from manually defining neural-network operations to building models with PyTorch's neural-network API.
+
+**Completed so far**
+
+- [x] Understanding why custom models inherit from `nn.Module`
+- [x] Initializing the parent class using `super().__init__()`
+- [x] Defining layers inside the model constructor
+- [x] Implementing the `forward()` method
+- [x] Using `nn.Linear` to create fully connected layers
+- [x] Using activation modules such as `nn.Sigmoid` and `nn.ReLU`
+- [x] Passing inputs through a model using `model(features)`
+- [x] Inspecting layer weights and biases
+- [x] Understanding learnable parameters and automatic gradient tracking
+- [x] Building a multi-layer neural network
+- [x] Exploring common layers, activation functions, loss functions and containers conceptually
+- [x] Inspecting model architecture using `torchinfo.summary()`
+
+**Up next**
+
+- [ ] Understanding PyTorch optimizer classes and parameter updates
+- [ ] Exploring `nn` containers, especially `nn.Sequential`
+- [ ] Understanding and selecting built-in loss functions
+- [ ] Rebuilding the Wisconsin Breast Cancer classifier using `nn.Module`
+- [ ] Training the refactored model with a built-in loss function and optimizer
 - [ ] Building a reusable training and evaluation loop
-- [ ] Saving and loading model parameters
 
 ### 06. Data Loading and Training Improvements
 
@@ -86,16 +106,19 @@ Implemented a single-neuron binary classifier using raw PyTorch tensor operation
 ### 07. Deep Learning Architectures
 
 **Multilayer Perceptrons (MLPs)**
+
 - [ ] Building deeper neural networks
 - [ ] Understanding model capacity and overfitting
 - [ ] Regularization and dropout
 
 **Convolutional Neural Networks (CNNs)**
+
 - [ ] Convolution, filters and feature maps
 - [ ] Strides, padding and pooling
 - [ ] Building CNNs for image classification
 
 **Recurrent Neural Networks (RNNs)**
+
 - [ ] Sequential data and recurrent connections
 - [ ] Vanilla RNNs, LSTMs and GRUs
 - [ ] Sequence modelling
@@ -160,14 +183,18 @@ pytorch-learning-journey/
 │   ├── 08_neural_network_class.ipynb
 │   └── 09_First_Model_Training.ipynb
 │
+├── 04_nn.Module_pytorch/
+│   ├── 01_intorduction_to_nn.Module_first_class.ipynb
+│   └── 02_first_multi_layerd_Neural_Network_nn.Module.ipynb
+│
 └── README.md
 ```
 
 ## 🌱 What's Next?
 
-The first neural network has been trained using a manually implemented forward pass, Binary Cross-Entropy loss, backpropagation and gradient-descent parameter updates.
+The first neural network was implemented from the ground up using tensor operations and Autograd. The next stage is to understand how PyTorch manages model parameters and training through its `torch.nn` and `torch.optim` APIs.
 
-The next step is to recreate this workflow using PyTorch's `torch.nn` module and built-in optimizers. After that, I'll explore `Dataset` and `DataLoader`, then move towards deeper networks and more complex architectures.
+I'll first explore optimizers and containers, then revisit the Wisconsin Breast Cancer classification problem and rebuild the network using `nn.Module` and PyTorch's built-in loss functions. This will make it possible to compare the manual implementation with the more idiomatic PyTorch workflow.
 
 ---
 
