@@ -1,14 +1,14 @@
 # PyTorch Learning Journey 🚀
 
-A hands-on journey into Deep Learning with PyTorch — from tensor fundamentals and automatic differentiation to building, training and exploring different neural network architectures.
+A hands-on journey into Deep Learning with PyTorch — learning the concepts, implementing them from scratch, and documenting each experiment along the way.
 
-This repository is my practical learning journal. It contains topic-wise Jupyter notebooks, code experiments, implementations and notes as I work towards developing a strong foundation in Deep Learning.
+This repository is my practical learning journal. It contains topic-wise Jupyter notebooks covering tensor operations, automatic differentiation, data preparation, and my first end-to-end neural network training experiment.
 
 ## 🎯 Objective
 
-To understand the fundamentals of Deep Learning, learn how neural networks work under the hood, and gain practical experience implementing and training models with PyTorch.
+Build a strong foundation in Deep Learning by understanding how neural networks work under the hood before moving on to higher-level PyTorch APIs and architectures.
 
-The journey will progress from foundational concepts to architectures such as **Multilayer Perceptrons (MLPs), Convolutional Neural Networks (CNNs), and Recurrent Neural Networks (RNNs)**, before exploring more advanced topics and real-world applications.
+The approach is simple: learn a concept, implement it, experiment with it, and document what I discover.
 
 ## 📚 Learning Progress
 
@@ -17,24 +17,22 @@ The journey will progress from foundational concepts to architectures such as **
 - [x] Introduction to PyTorch
 - [x] Tensor creation and initialization
 - [x] Tensor attributes, dimensions, shapes and data types
-- [x] Mathematical and arithmetic operations
-- [x] Reduction and matrix operations
+- [x] Mathematical, arithmetic, reduction and matrix operations
 - [x] Comparison operators and special functions
 - [x] In-place operations and tensor copying
 - [x] Reshaping and manipulating tensors
 - [x] NumPy and PyTorch interoperability
-- [x] Utilizing GPU devices (fundamentals)
+- [x] GPU device fundamentals
 
 ### 02. Automatic Differentiation — Autograd
 
-- [x] Introduction to automatic differentiation
-- [x] Computational graphs
+- [x] Automatic differentiation and computational graphs
 - [x] Manual perceptron prediction
 - [x] Perceptron prediction using Autograd
 - [x] Gradient calculation with `backward()`
-- [x] Understanding gradients for scalar and non-scalar outputs
+- [x] Gradients for scalar and non-scalar outputs
 - [x] Clearing accumulated gradients
-- [x] Disabling gradient tracking
+- [x] Disabling gradient tracking with `torch.no_grad()`
 
 ### 03. Data Preparation and the PyTorch Training Pipeline
 
@@ -43,53 +41,66 @@ The journey will progress from foundational concepts to architectures such as **
 - [x] Inspecting datasets, columns and missing values
 - [x] Selecting rows and columns using `iloc`
 - [x] Separating independent features (`X`) and target labels (`y`)
-- [x] Splitting data into training and testing sets using `train_test_split()`
+- [x] Training/testing split using `train_test_split()`
 - [x] Feature standardization using `StandardScaler`
-- [x] Encoding categorical target labels using `LabelEncoder`
-- [x] Understanding data leakage and fitting preprocessing objects only on training data
-- [ ] Converting the processed features and labels into PyTorch tensors
-- [ ] Understanding tensor data types and shapes for classification
-- [ ] Creating PyTorch `Dataset` and `DataLoader` objects
-- [ ] Understanding batches, shuffling and data loading
+- [x] Encoding target labels using `LabelEncoder`
+- [x] Avoiding data leakage during preprocessing
+- [x] Converting NumPy arrays into PyTorch tensors
+- [x] Understanding tensor shapes and data types for model training
 
-### 04. Neural Network Fundamentals
+### 04. First Neural Network — Binary Classification
 
-- [ ] Understanding the architecture of a neural network
-- [ ] Building a neural network using `torch.nn`
-- [ ] Layers, weights, biases and parameters
-- [ ] Activation functions
-- [ ] Forward propagation
-- [ ] Loss functions for classification
-- [ ] Backpropagation in neural networks
-- [ ] Optimizers and parameter updates
-- [ ] Building a complete training loop
-- [ ] Model evaluation and inference
-- [ ] Saving and loading trained models
+Implemented a single-neuron binary classifier using raw PyTorch tensor operations.
 
-### 05. Deep Learning Architectures
+- [x] Defining a custom neural network class
+- [x] Initializing weights and bias with gradient tracking
+- [x] Implementing the forward pass using matrix multiplication
+- [x] Applying the sigmoid activation function
+- [x] Implementing Binary Cross-Entropy loss
+- [x] Understanding loss calculation and numerical stability
+- [x] Backpropagation using `loss.backward()`
+- [x] Updating parameters manually using gradient descent
+- [x] Clearing gradients after every parameter update
+- [x] Training over multiple epochs
+- [x] Evaluating predictions on the test split
+- [x] Calculating classification accuracy
+
+**First training experiment:** Wisconsin Diagnostic Breast Cancer dataset — predicting whether a tumour is malignant or benign using numerical diagnostic features.
+
+### 05. Neural Networks with PyTorch
+
+- [ ] Rebuilding the classifier using `torch.nn`
+- [ ] Understanding `nn.Module`, layers and learnable parameters
+- [ ] Using built-in loss functions and optimizers
+- [ ] Building a reusable training and evaluation loop
+- [ ] Saving and loading model parameters
+
+### 06. Data Loading and Training Improvements
+
+- [ ] Creating custom PyTorch `Dataset` objects
+- [ ] Using `DataLoader` for batching and shuffling
+- [ ] Understanding mini-batch gradient descent
+- [ ] Training and validation workflows
+- [ ] Monitoring overfitting and model generalization
+
+### 07. Deep Learning Architectures
 
 **Multilayer Perceptrons (MLPs)**
-- [ ] Building and training MLPs
+- [ ] Building deeper neural networks
 - [ ] Understanding model capacity and overfitting
-- [ ] Regularization, dropout and other generalization techniques
+- [ ] Regularization and dropout
 
 **Convolutional Neural Networks (CNNs)**
-- [ ] Understanding convolution and filters
-- [ ] Feature maps, strides and padding
-- [ ] Pooling layers
-- [ ] Building and training CNNs
-- [ ] Image classification projects
-- [ ] Exploring established CNN architectures
+- [ ] Convolution, filters and feature maps
+- [ ] Strides, padding and pooling
+- [ ] Building CNNs for image classification
 
 **Recurrent Neural Networks (RNNs)**
-- [ ] Understanding sequential data and recurrent connections
-- [ ] Vanilla RNN architecture
-- [ ] Vanishing and exploding gradients
-- [ ] Long Short-Term Memory (LSTM)
-- [ ] Gated Recurrent Units (GRU)
-- [ ] Sequence modelling and practical applications
+- [ ] Sequential data and recurrent connections
+- [ ] Vanilla RNNs, LSTMs and GRUs
+- [ ] Sequence modelling
 
-### 06. Advanced Deep Learning
+### 08. Advanced Deep Learning
 
 - [ ] Attention mechanisms
 - [ ] Transformer architecture
@@ -97,35 +108,29 @@ The journey will progress from foundational concepts to architectures such as **
 - [ ] Transfer learning and fine-tuning
 - [ ] Experiment tracking and model optimization
 
-### 07. Practical Projects
-
-- [ ] End-to-end neural network project
-- [ ] Image classification using CNNs
-- [ ] Sequence modelling using RNNs / LSTMs
-- [ ] Additional practical Deep Learning experiments
-
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
-| PyTorch | Deep Learning framework |
+| PyTorch | Tensor operations, autograd and neural networks |
+| NumPy | Numerical computation |
 | Pandas | Data loading and manipulation |
-| Scikit-learn | Data splitting, preprocessing and evaluation utilities |
-| Hugging Face | Dataset access and, later, pretrained models |
-| Google Colab | Notebook execution and experimentation |
+| Scikit-learn | Data splitting, preprocessing and evaluation |
+| Hugging Face Datasets | Dataset access |
+| Google Colab | Notebook execution and GPU experimentation |
 | Git & GitHub | Version control and documentation |
 
 ## 📂 Repository Structure
-
-The repository is organised into topic-wise folders containing Jupyter notebooks and practical implementations.
 
 ```text
 pytorch-learning-journey/
 │
 ├── 01_tensor_fundamentals/
+│   └── Topic-wise tensor notebooks
 │
 ├── 02_autograd_fundamentals/
+│   └── Autograd and gradient experiments
 │
 ├── 03_pytorch_training_pipeline/
 │   ├── 01_pandas_intro.ipynb
@@ -133,33 +138,19 @@ pytorch-learning-journey/
 │   ├── 03_loading_data_directly_into_pandas_from_HuggingFace.ipynb
 │   ├── 04_splitting_of_data_frame.ipynb
 │   ├── 05_StandardScaler.ipynb
-│   └── 06_LabelEncoder.ipynb
+│   ├── 06_LabelEncoder.ipynb
+│   ├── 07_preprocessing_numpy_to_tensors.ipynb
+│   ├── 08_neural_network_class.ipynb
+│   └── 09_First_Model_Training.ipynb
 │
 └── README.md
 ```
 
-Each notebook focuses on a particular concept, with explanations, code experiments and implementations.
-
-## 📈 Overall Roadmap
-
-- [x] PyTorch tensor fundamentals
-- [x] Automatic differentiation and Autograd
-- [ ] Data preparation and conversion to PyTorch tensors
-- [ ] Dataset and DataLoader
-- [ ] Neural network fundamentals
-- [ ] MLPs and model training
-- [ ] Convolutional Neural Networks (CNNs)
-- [ ] Recurrent Neural Networks (RNNs, LSTMs and GRUs)
-- [ ] Attention and Transformers
-- [ ] Practical Deep Learning projects
-
 ## 🌱 What's Next?
 
-The data preparation stage is nearly complete. The next step is to convert the preprocessed training and testing data into PyTorch tensors, making sure that feature tensors use an appropriate floating-point data type and target tensors have the shape and data type required by the selected classification loss function.
+The first neural network has been trained using a manually implemented forward pass, Binary Cross-Entropy loss, backpropagation and gradient-descent parameter updates.
 
-After tensor conversion, the pipeline will move to PyTorch `Dataset` and `DataLoader` objects to understand batching, shuffling and efficient data loading.
-
-Once the data pipeline is ready, the next milestone is to build and train a binary-classification neural network using `torch.nn`, implement the training loop, and evaluate its performance on unseen test data.
+The next step is to recreate this workflow using PyTorch's `torch.nn` module and built-in optimizers. After that, I'll explore `Dataset` and `DataLoader`, then move towards deeper networks and more complex architectures.
 
 ---
 
