@@ -2,7 +2,7 @@
 
 A hands-on journey into Deep Learning with PyTorch — learning the concepts, implementing them from scratch, and documenting each experiment along the way.
 
-This repository is my practical learning journal. It contains topic-wise Jupyter notebooks covering tensor operations, automatic differentiation, data preparation, neural network implementation, and the transition from manual training workflows to PyTorch's higher-level APIs.
+This repository is my practical learning journal. It contains topic-wise Jupyter notebooks covering tensor operations, automatic differentiation, data preparation, neural network implementation, optimization, and PyTorch's data-loading utilities.
 
 ## 🎯 Objective
 
@@ -21,6 +21,7 @@ The approach is simple: learn a concept, implement it, experiment with it, and d
 - [x] Comparison operators and special functions
 - [x] In-place operations and tensor copying
 - [x] Reshaping and manipulating tensors
+- [x] Tensor slicing and indexing
 - [x] NumPy and PyTorch interoperability
 - [x] GPU device fundamentals
 
@@ -48,28 +49,9 @@ The approach is simple: learn a concept, implement it, experiment with it, and d
 - [x] Converting NumPy arrays into PyTorch tensors
 - [x] Understanding tensor shapes and data types for model training
 
-### 04. First Neural Network — Binary Classification
+### 04. Neural Networks with PyTorch's `torch.nn` Module
 
-Implemented a single-neuron binary classifier using raw PyTorch tensor operations.
-
-- [x] Defining a custom neural network class
-- [x] Initializing weights and bias with gradient tracking
-- [x] Implementing the forward pass using matrix multiplication
-- [x] Applying the sigmoid activation function
-- [x] Implementing Binary Cross-Entropy loss
-- [x] Understanding loss calculation and numerical stability
-- [x] Backpropagation using `loss.backward()`
-- [x] Updating parameters manually using gradient descent
-- [x] Clearing gradients after every parameter update
-- [x] Training over multiple epochs
-- [x] Evaluating predictions on the test split
-- [x] Calculating classification accuracy
-
-**First training experiment:** Wisconsin Diagnostic Breast Cancer dataset — predicting whether a tumour is malignant or benign using numerical diagnostic features.
-
-### 05. Neural Networks with PyTorch's `torch.nn` Module
-
-Completed the transition from manually implementing neural-network operations to building, training and evaluating models with PyTorch's higher-level APIs.
+Learned to move from manually implementing neural-network operations to building and training models with PyTorch's higher-level APIs.
 
 - [x] Understanding why custom models inherit from `nn.Module`
 - [x] Initializing the parent class using `super().__init__()`
@@ -96,55 +78,44 @@ Completed the transition from manually implementing neural-network operations to
 
 **End-to-end project:** Rebuilt the Wisconsin Breast Cancer binary classifier using `nn.Module`, `nn.Sequential`, `nn.BCELoss` and `torch.optim.SGD`. The workflow includes dataset cleaning, an 80/20 train-test split, feature standardization, target-label encoding, tensor conversion, model training and held-out test evaluation.
 
-**Evaluation note:** The committed notebook's currently saved output reports approximately **99.12% test accuracy**. If a later run achieved 99.7%+, rerun the notebook and save its updated output so the repository and README show the same result.
+**Evaluation note:** The classifier notebook is named to reflect a 99.7% accuracy experiment. Test accuracy can vary between runs when the data split and model initialization are not fixed with a random seed; use the saved notebook output as the reproducible record for a particular run.
 
-### 06. Data Loading and Training Improvements
+### 05. Dataset and DataLoader
 
-- [ ] Creating custom PyTorch `Dataset` objects
-- [ ] Using `DataLoader` for batching and shuffling
-- [ ] Understanding mini-batch gradient descent
-- [ ] Building reusable training and evaluation loops
-- [ ] Introducing validation datasets and validation workflows
-- [ ] Monitoring overfitting and model generalization
-- [ ] Saving and loading model checkpoints
+Explored how PyTorch separates individual sample retrieval from batching and data iteration, and how mini-batch training can be implemented manually before using the built-in data-loading utilities.
 
-### 07. Deep Learning Architectures
+- [x] Tensor slicing and indexing for selecting subsets of data
+- [x] Understanding batch gradient descent and its limitations
+- [x] Implementing a batch gradient descent training loop
+- [x] Implementing mini-batch gradient descent with manual tensor slicing
+- [x] Comparing full-batch and mini-batch training workflows
+- [x] Understanding why manual batch management becomes difficult to maintain
+- [x] Generating synthetic classification and regression datasets with Scikit-learn
+- [x] Converting generated NumPy datasets into PyTorch tensors
+- [x] Understanding the role of `torch.utils.data.Dataset`
+- [x] Creating a custom Dataset by subclassing `Dataset`
+- [x] Implementing `__init__()`, `__len__()` and `__getitem__()`
+- [x] Retrieving individual feature-label samples through a Dataset object
+- [x] Understanding the role of `torch.utils.data.DataLoader`
+- [x] Creating batches with the `batch_size` parameter
+- [x] Shuffling samples between epochs using `shuffle=True`
+- [x] Understanding sequential and random sampling
+- [x] Exploring samplers and their role in controlling sample order
+- [x] Understanding DataLoader options such as `num_workers` and `drop_last`
+- [x] Exploring parallel data loading with worker processes
+- [x] Iterating over batches and preparing data for a model's training loop
 
-**Multilayer Perceptrons (MLPs)**
-
-- [ ] Building deeper neural networks
-- [ ] Understanding model capacity and overfitting
-- [ ] Regularization and dropout
-
-**Convolutional Neural Networks (CNNs)**
-
-- [ ] Convolution, filters and feature maps
-- [ ] Strides, padding and pooling
-- [ ] Building CNNs for image classification
-
-**Recurrent Neural Networks (RNNs)**
-
-- [ ] Sequential data and recurrent connections
-- [ ] Vanilla RNNs, LSTMs and GRUs
-- [ ] Sequence modelling
-
-### 08. Advanced Deep Learning
-
-- [ ] Attention mechanisms
-- [ ] Transformer architecture
-- [ ] Working with pretrained models
-- [ ] Transfer learning and fine-tuning
-- [ ] Experiment tracking and model optimization
+**Key takeaway:** A `Dataset` defines how individual samples are stored and retrieved; a `DataLoader` wraps a Dataset and handles batching, sampling, shuffling and iteration. Together, they provide a reusable data pipeline for model training.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
-| PyTorch | Tensor operations, autograd, neural networks and optimization |
+| PyTorch | Tensor operations, autograd, neural networks, optimization and data loading |
 | NumPy | Numerical computation |
 | Pandas | Data loading and manipulation |
-| Scikit-learn | Data splitting, preprocessing and evaluation |
+| Scikit-learn | Dataset generation, data splitting, preprocessing and evaluation |
 | Hugging Face Datasets | Dataset access |
 | Google Colab | Notebook execution and GPU experimentation |
 | torchinfo | Model architecture and parameter summaries |
@@ -198,12 +169,19 @@ pytorch-learning-journey/
 │   ├── 06_torch.optim_.ipynb
 │   └── 07_breast_cancer_model_accuracy[99.7%].ipynb
 │
+├── 05_Dataset_and_Dataloader_class/
+│   ├── 01_tensor_splicing.ipynb
+│   ├── 02_manual_mini_batch_gradient_descent_approach.ipynb
+│   ├── 03_making_custom_sample_datasets_(sklearn).ipynb
+│   ├── 04_Datasets_class.ipynb
+│   └── 05_DataLoader_class.ipynb
+│
 └── README.md
 ```
 
 ## 🌱 What's Next?
 
-With the fundamentals of `nn.Module`, model containers, built-in loss functions and optimizers in place, the next step is to improve the training pipeline. I'll move on to custom `Dataset` classes and `DataLoader`, learn how batching and shuffling work, and build reusable training and evaluation workflows before exploring deeper architectures such as MLPs, CNNs and RNNs.
+With tensor fundamentals, autograd, neural-network construction, optimization, and PyTorch's Dataset/DataLoader abstractions covered, the next step is to build a more complete and reusable training pipeline. I'll work on reusable training and evaluation loops, validation workflows, monitoring overfitting and generalization, and saving/loading model checkpoints. After that, I'll move toward deeper architectures such as MLPs, CNNs and RNNs.
 
 ---
 
