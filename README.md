@@ -78,14 +78,15 @@ Learned to move from manually implementing neural-network operations to building
 
 **End-to-end project:** Rebuilt the Wisconsin Breast Cancer binary classifier using `nn.Module`, `nn.Sequential`, `nn.BCELoss` and `torch.optim.SGD`. The workflow includes dataset cleaning, an 80/20 train-test split, feature standardization, target-label encoding, tensor conversion, model training and held-out test evaluation.
 
-**Evaluation note:** The classifier notebook is named to reflect a 99.7% accuracy experiment. Test accuracy can vary between runs when the data split and model initialization are not fixed with a random seed; use the saved notebook output as the reproducible record for a particular run.
+**Evaluation note:** The classifier notebook is named to reflect a 99.7% accuracy experiment. Test accuracy can vary between runs when the data split and model initialization are not fixed with a random seed; use the saved notebook output as the record for that run.
 
 ### 05. Dataset and DataLoader
 
-This folder focuses on how PyTorch represents datasets, retrieves individual samples, creates mini-batches and feeds data into a model. It progresses from manual tensor slicing to reusable `Dataset` and `DataLoader` abstractions, then applies the complete workflow to a real-world tabular classification problem.
+This folder focuses on how PyTorch represents datasets, retrieves individual samples, creates mini-batches and feeds data into a model. It progresses from manual tensor slicing to reusable `Dataset` and `DataLoader` abstractions, custom batch collation, and two end-to-end tabular classification experiments.
 
 - [x] Tensor slicing and indexing across one-dimensional and multi-dimensional tensors
 - [x] Understanding views, slices, strides and selecting subsets of tensors
+- [x] Adding dimensions with `None` / `torch.newaxis` and using ellipsis indexing
 - [x] Understanding batch gradient descent and its limitations
 - [x] Implementing full-batch gradient descent with a training loop
 - [x] Implementing mini-batch gradient descent manually using tensor slicing
@@ -107,11 +108,14 @@ This folder focuses on how PyTorch represents datasets, retrieves individual sam
 - [x] Exploring custom samplers and the motivation for sampling imbalanced datasets
 - [x] Understanding `num_workers` and parallel data loading
 - [x] Understanding `drop_last` and incomplete final batches
+- [x] Understanding the default collate operation and the `collate_fn` parameter
+- [x] Writing a custom `collate_fn` to batch variable-length sequences
+- [x] Padding variable-length samples with `torch.nn.utils.rnn.pad_sequence()`
 - [x] Iterating over batches and integrating a DataLoader into a model training loop
 
-**Key takeaway:** A `Dataset` defines how individual samples are accessed; a `DataLoader` controls how those samples are grouped, sampled and delivered to the training loop. This separation makes data pipelines reusable across tabular, image and other datasets.
+**Key takeaway:** A `Dataset` defines how individual samples are accessed; a `DataLoader` controls how those samples are grouped, sampled and delivered to the training loop. A custom `collate_fn` gives control over how a list of samples is assembled into a batch — especially useful when samples have different lengths or structures.
 
-#### End-to-end project: Titanic Survival Prediction
+#### End-to-end project 1: Titanic Survival Prediction
 
 Applied the concepts from the folder to an 891-row Titanic passenger dataset and built a binary classifier to predict the `Survived` target.
 
@@ -129,7 +133,26 @@ Applied the concepts from the folder to an 891-row Titanic passenger dataset and
 
 **Saved notebook result:** **85.82% test accuracy** with a test loss of **0.3727**. This is the result recorded in the notebook output; it may vary across runs because the train-test split and model initialization are not fixed with explicit random seeds.
 
-**Known limitations to revisit:** the current notebook imputes the age mean before splitting, so the imputation step uses information from the full dataset; the two missing `Embarked` values become all-zero one-hot rows; and the experiment would benefit from a stratified, seeded split. These are useful next improvements when revisiting preprocessing and evaluation.
+**Known limitations to revisit:** the current notebook imputes the age mean before splitting, so the imputation step uses information from the full dataset; the two missing `Embarked` values become all-zero one-hot rows; and the experiment would benefit from a stratified, seeded split. The notebook also contains a small `torchinfo.summary()` argument typo (`imput_size` rather than `input_size`) even though the displayed model summary was produced.
+
+#### End-to-end project 2: Wisconsin Breast Cancer Classification
+
+Revisited the Wisconsin Breast Cancer dataset and applied the Dataset/DataLoader pipeline to a second binary classification task.
+
+- Loaded the dataset from Hugging Face and removed the `id` and `Unnamed: 32` columns.
+- Separated the 30 numerical features from the `diagnosis` target.
+- Used an 80:20 train-test split and standardized features with `StandardScaler`.
+- Encoded the diagnosis labels and converted features and labels into `float32` tensors.
+- Implemented a custom `cancer_dataset` class with `__init__()`, `__len__()` and `__getitem__()`.
+- Created training and testing DataLoaders with a batch size of 32.
+- Built a feed-forward network with the architecture `30 → 15 → 1`, using ReLU and Sigmoid activations.
+- Trained for 200 epochs using mini-batch gradient descent, `nn.BCELoss` and `torch.optim.SGD`.
+- Evaluated the model using a 0.5 threshold, accumulated test loss across batches and calculated overall test accuracy.
+- Used `torchinfo.summary()` to inspect the model.
+
+**Saved notebook result:** **95.61% test accuracy** and **0.1898 test loss**.
+
+**Important distinction:** this is a separate experiment from the earlier breast-cancer classifier in Folder 04. Here, the focus is not only building a neural network, but also integrating a custom Dataset and DataLoader into the training and evaluation pipeline.
 
 ## 🛠️ Tech Stack
 
@@ -199,14 +222,16 @@ pytorch-learning-journey/
 │   ├── 03_making_custom_sample_datasets_(sklearn).ipynb
 │   ├── 04_Datasets_class.ipynb
 │   ├── 05_DataLoader_class.ipynb
-│   └── 07_titanic_dataset_model_evalulation_83.7%.ipynb
+│   ├── 06_collate_fn_parameter_DataLoader.ipynb
+│   ├── 07_titanic_dataset_model_evalulation_83.7%.ipynb
+│   └── 08_breast_cancer_dataset_model_evalulation_95.61%.ipynb
 │
 └── README.md
 ```
 
 ## 🌱 What's Next?
 
-**Folder 05 is complete.** The next folder will focus on understanding and building an Artificial Neural Network (ANN) from the ground up, using a Kaggle fashion-image dataset containing approximately 6,000 images.
+**Folder 05 is complete.** The next folder will focus on understanding and building an Artificial Neural Network (ANN) using a Kaggle fashion-image dataset containing approximately 6,000 images.
 
 The upcoming work will move from tabular data to image data: understanding how images are represented as tensors, preparing image datasets and labels, and learning how an ANN processes image inputs for classification. The goal is to understand the architecture and training process rather than simply use a prebuilt model.
 
