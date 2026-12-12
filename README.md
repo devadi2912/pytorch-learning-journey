@@ -107,6 +107,23 @@ Explored how PyTorch separates individual sample retrieval from batching and dat
 
 **Key takeaway:** A `Dataset` defines how individual samples are stored and retrieved; a `DataLoader` wraps a Dataset and handles batching, sampling, shuffling and iteration. Together, they provide a reusable data pipeline for model training.
 
+**End-to-end project — Titanic Survival Prediction:** Applied the complete PyTorch workflow to the Titanic dataset (891 passengers) as a binary classification problem. The notebook covers:
+
+- Cleaning the DataFrame by removing identifier and high-cardinality text columns
+- One-hot encoding the `Embarked` feature and mapping `Sex` to binary values
+- Imputing missing `Age` values and separating features from the `Survived` target
+- Creating a 70/30 train-test split, standardizing features and converting the data into PyTorch tensors
+- Building a custom `Dataset` class and using `DataLoader` for mini-batches of 16 samples
+- Defining a neural network with `nn.Sequential` (9 input features → 9 hidden units with ReLU → 1 sigmoid output)
+- Training for 100 epochs using `nn.BCELoss`, `torch.optim.SGD` and mini-batch gradient descent
+- Evaluating the trained model on the held-out test set
+
+**Recorded result:** 83.96% test accuracy and 0.4215 test loss in the saved notebook run. Results may vary because the split and model initialization do not use fixed random seeds.
+
+This is the first end-to-end dataset project in the journey that brings together preprocessing, custom data handling, batching, model construction, optimization and evaluation.
+
+**Potential improvements for a more rigorous experiment:** fit the age imputer using training data only, handle the two missing `Embarked` values explicitly, use a stratified split with a fixed random seed, and disable shuffling for the test DataLoader.
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
@@ -174,7 +191,8 @@ pytorch-learning-journey/
 │   ├── 02_manual_mini_batch_gradient_descent_approach.ipynb
 │   ├── 03_making_custom_sample_datasets_(sklearn).ipynb
 │   ├── 04_Datasets_class.ipynb
-│   └── 05_DataLoader_class.ipynb
+│   ├── 05_DataLoader_class.ipynb
+│   └── 07_titanic_dataset_model_evalulation_83.7%.ipynb
 │
 └── README.md
 ```
