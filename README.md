@@ -82,47 +82,54 @@ Learned to move from manually implementing neural-network operations to building
 
 ### 05. Dataset and DataLoader
 
-Explored how PyTorch separates individual sample retrieval from batching and data iteration, and how mini-batch training can be implemented manually before using the built-in data-loading utilities.
+This folder focuses on how PyTorch represents datasets, retrieves individual samples, creates mini-batches and feeds data into a model. It progresses from manual tensor slicing to reusable `Dataset` and `DataLoader` abstractions, then applies the complete workflow to a real-world tabular classification problem.
 
-- [x] Tensor slicing and indexing for selecting subsets of data
+- [x] Tensor slicing and indexing across one-dimensional and multi-dimensional tensors
+- [x] Understanding views, slices, strides and selecting subsets of tensors
 - [x] Understanding batch gradient descent and its limitations
-- [x] Implementing a batch gradient descent training loop
-- [x] Implementing mini-batch gradient descent with manual tensor slicing
-- [x] Comparing full-batch and mini-batch training workflows
-- [x] Understanding why manual batch management becomes difficult to maintain
-- [x] Generating synthetic classification and regression datasets with Scikit-learn
-- [x] Converting generated NumPy datasets into PyTorch tensors
-- [x] Understanding the role of `torch.utils.data.Dataset`
-- [x] Creating a custom Dataset by subclassing `Dataset`
+- [x] Implementing full-batch gradient descent with a training loop
+- [x] Implementing mini-batch gradient descent manually using tensor slicing
+- [x] Comparing full-batch and mini-batch training behaviour
+- [x] Understanding why manual batch slicing becomes difficult to maintain
+- [x] Generating synthetic classification datasets with Scikit-learn's `make_classification()`
+- [x] Exploring synthetic regression data with `make_regression()`
+- [x] Experimenting with binary and multiclass synthetic classification data
+- [x] Converting NumPy arrays into PyTorch tensors using `torch.from_numpy()`
+- [x] Understanding the purpose of `torch.utils.data.Dataset`
+- [x] Creating custom Dataset classes by subclassing `Dataset`
 - [x] Implementing `__init__()`, `__len__()` and `__getitem__()`
-- [x] Retrieving individual feature-label samples through a Dataset object
-- [x] Understanding the role of `torch.utils.data.DataLoader`
-- [x] Creating batches with the `batch_size` parameter
-- [x] Shuffling samples between epochs using `shuffle=True`
-- [x] Understanding sequential and random sampling
-- [x] Exploring samplers and their role in controlling sample order
-- [x] Understanding DataLoader options such as `num_workers` and `drop_last`
-- [x] Exploring parallel data loading with worker processes
-- [x] Iterating over batches and preparing data for a model's training loop
+- [x] Retrieving individual feature-label pairs from a Dataset
+- [x] Understanding lazy/on-demand data access and why it matters for large datasets
+- [x] Understanding the purpose of `torch.utils.data.DataLoader`
+- [x] Creating mini-batches with `batch_size`
+- [x] Shuffling samples between epochs with `shuffle=True`
+- [x] Understanding `SequentialSampler` and `RandomSampler`
+- [x] Exploring custom samplers and the motivation for sampling imbalanced datasets
+- [x] Understanding `num_workers` and parallel data loading
+- [x] Understanding `drop_last` and incomplete final batches
+- [x] Iterating over batches and integrating a DataLoader into a model training loop
 
-**Key takeaway:** A `Dataset` defines how individual samples are stored and retrieved; a `DataLoader` wraps a Dataset and handles batching, sampling, shuffling and iteration. Together, they provide a reusable data pipeline for model training.
+**Key takeaway:** A `Dataset` defines how individual samples are accessed; a `DataLoader` controls how those samples are grouped, sampled and delivered to the training loop. This separation makes data pipelines reusable across tabular, image and other datasets.
 
-**End-to-end project — Titanic Survival Prediction:** Applied the complete PyTorch workflow to the Titanic dataset (891 passengers) as a binary classification problem. The notebook covers:
+#### End-to-end project: Titanic Survival Prediction
 
-- Cleaning the DataFrame by removing identifier and high-cardinality text columns
-- One-hot encoding the `Embarked` feature and mapping `Sex` to binary values
-- Imputing missing `Age` values and separating features from the `Survived` target
-- Creating a 70/30 train-test split, standardizing features and converting the data into PyTorch tensors
-- Building a custom `Dataset` class and using `DataLoader` for mini-batches of 16 samples
-- Defining a neural network with `nn.Sequential` (9 input features → 9 hidden units with ReLU → 1 sigmoid output)
-- Training for 100 epochs using `nn.BCELoss`, `torch.optim.SGD` and mini-batch gradient descent
-- Evaluating the trained model on the held-out test set
+Applied the concepts from the folder to an 891-row Titanic passenger dataset and built a binary classifier to predict the `Survived` target.
 
-**Recorded result:** 83.96% test accuracy and 0.4215 test loss in the saved notebook run. Results may vary because the split and model initialization do not use fixed random seeds.
+- Removed `PassengerId`, `Name`, `Ticket` and `Cabin` for the initial experiment.
+- One-hot encoded `Embarked` and mapped `Sex` to binary values.
+- Imputed missing `Age` values and retained useful features including `Pclass`, `SibSp`, `Parch` and `Fare`.
+- Separated features and target, then created a 70:30 train-test split.
+- Standardized features and converted the resulting arrays into `float32` PyTorch tensors.
+- Implemented a custom `titanicDataset` with the three required Dataset methods.
+- Used DataLoaders with a batch size of 16; shuffled training batches and kept test batches in sequential order.
+- Built a feed-forward network with the architecture `9 → 9 → 1`, using ReLU in the hidden layer and Sigmoid for the binary output.
+- Trained with mini-batch gradient descent for 100 epochs using `nn.BCELoss` and `torch.optim.SGD`.
+- Evaluated the model in evaluation mode with gradient tracking disabled and a 0.5 probability threshold.
+- Inspected the model's architecture and parameter count with `torchinfo.summary()`.
 
-This is the first end-to-end dataset project in the journey that brings together preprocessing, custom data handling, batching, model construction, optimization and evaluation.
+**Saved notebook result:** **85.82% test accuracy** with a test loss of **0.3727**. This is the result recorded in the notebook output; it may vary across runs because the train-test split and model initialization are not fixed with explicit random seeds.
 
-**Potential improvements for a more rigorous experiment:** fit the age imputer using training data only, handle the two missing `Embarked` values explicitly, use a stratified split with a fixed random seed, and disable shuffling for the test DataLoader.
+**Known limitations to revisit:** the current notebook imputes the age mean before splitting, so the imputation step uses information from the full dataset; the two missing `Embarked` values become all-zero one-hot rows; and the experiment would benefit from a stratified, seeded split. These are useful next improvements when revisiting preprocessing and evaluation.
 
 ## 🛠️ Tech Stack
 
@@ -199,7 +206,9 @@ pytorch-learning-journey/
 
 ## 🌱 What's Next?
 
-With tensor fundamentals, autograd, neural-network construction, optimization, and PyTorch's Dataset/DataLoader abstractions covered, the next step is to build a more complete and reusable training pipeline. I'll work on reusable training and evaluation loops, validation workflows, monitoring overfitting and generalization, and saving/loading model checkpoints. After that, I'll move toward deeper architectures such as MLPs, CNNs and RNNs.
+**Folder 05 is complete.** The next folder will focus on understanding and building an Artificial Neural Network (ANN) from the ground up, using a Kaggle fashion-image dataset containing approximately 6,000 images.
+
+The upcoming work will move from tabular data to image data: understanding how images are represented as tensors, preparing image datasets and labels, and learning how an ANN processes image inputs for classification. The goal is to understand the architecture and training process rather than simply use a prebuilt model.
 
 ---
 
